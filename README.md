@@ -1,5 +1,7 @@
 # German B2 Study
 
+[Try the live demo](https://german-b2.nekoium.com/). It uses the small public sample and saves progress only in your browser.
+
 A local study notebook for a 14-day German practice sprint. Deck A uses vocabulary clozes and meaning hints. Deck B uses B1 and B2 grammar drills. The app schedules reviews with FSRS and saves progress on your computer.
 
 ## Run locally
