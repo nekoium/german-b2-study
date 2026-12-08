@@ -1,0 +1,5 @@
+[
+  {"id":"demo-zeichnen","section":1,"lemma":"zeichnen","pos":"verb","gloss_en":"to draw","gender":null,"plural":null,"n_declension":false,"aux":"haben","partizip2":"gezeichnet","pres_3sg":"zeichnet","separable_prefix":null,"valency":null,"min_node":"L0","tags":[],"bootstrapped":false},
+  {"id":"demo-pinsel","section":2,"lemma":"Pinsel","pos":"noun","gloss_en":"paintbrush","gender":"der","plural":"Pinsel","n_declension":false,"aux":null,"partizip2":null,"pres_3sg":null,"separable_prefix":null,"valency":null,"min_node":"L0","tags":[],"bootstrapped":false},
+  {"id":"demo-leuchten","section":1,"lemma":"leuchten","pos":"verb","gloss_en":"to shine","gender":null,"plural":null,"n_declension":false,"aux":"haben","partizip2":"geleuchtet","pres_3sg":"leuchtet","separable_prefix":null,"valency":null,"min_node":"L1","tags":[],"bootstrapped":false}
+]

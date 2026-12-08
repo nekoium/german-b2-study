@@ -1,0 +1,55 @@
+import { expect, it } from 'vitest';
+import { emptyRewards, rewardForReview } from './rewards.ts';
+const correct={key:'vocab:one',pass:true,hinted:false,complete:false};
+it('counts unaided recalls independently when completion wins, with full nonrepeating sentences',()=>{
+  const first=rewardForReview(emptyRewards(),correct,()=>0);
+  const second=rewardForReview(first.state,{...correct,complete:true},()=>0);
+  expect(second.state.combo).toBe(2);expect(second.celebration?.kind).toBe('katana');
+  expect(second.celebration?.combo).toBe(2);
+  const third=rewardForReview(second.state,{...correct,complete:true},()=>0);
+  expect(third.celebration?.sentence).not.toBe(second.celebration?.sentence);
+  expect(second.celebration?.sentence).toMatch(/\w+ \w+.*\.$/);
+  const hinted=rewardForReview(second.state,{...correct,hinted:true});
+  expect(hinted.state.combo).toBe(0);expect(hinted.celebration).toBeNull();
+});
+it('rewards positive grammar combos from the first correct review and resets on a miss',()=>{
+  const grammar={...correct,key:'grammar:L0.1'};
+  const first=rewardForReview(emptyRewards(),grammar,()=>0);
+  const second=rewardForReview(first.state,{...grammar,hinted:true,overridden:true},()=>0);
+  expect(first.celebration).toMatchObject({kind:'target',combo:1,sentence:'You used the structure correctly.'});
+  expect(second.celebration).toMatchObject({kind:'target',combo:2});
+  expect(second.celebration?.sentence).not.toBe(first.celebration?.sentence);
+  expect(second.celebration?.sentence).toMatch(/\w+ \w+.*\.$/);
+  expect(second.state.combo).toBe(2);
+  const miss=rewardForReview(second.state,{...grammar,pass:false});
+  expect(miss.state.combo).toBe(0);expect(miss.celebration).toBeNull();
+  const other=rewardForReview(miss.state,{...grammar,key:'grammar:L0.2'});
+  expect(other.celebration).toMatchObject({kind:'target',combo:1});expect(other.state.combo).toBe(1);
+  const comeback=rewardForReview(other.state,grammar);
+  expect(comeback.celebration).toMatchObject({kind:'fist',combo:2});
+  expect(comeback.state.failures[grammar.key]).toBe(0);
+  const completion=rewardForReview(other.state,{...grammar,complete:true});
+  expect(completion.celebration).toMatchObject({kind:'katana',combo:2});
+  expect(completion.celebration?.sentence).not.toBe(comeback.celebration?.sentence);
+});
+it('excludes only a new vocabulary target’s first failure from comeback tracking',()=>{
+  const first=rewardForReview(emptyRewards(),{...correct,pass:false,firstEncounter:true});
+  expect(first.state.failures[correct.key]).toBe(0);
+  expect(rewardForReview(first.state,{...correct,hinted:true}).celebration).toBeNull();
+  const later=rewardForReview(first.state,{...correct,pass:false,firstEncounter:false});
+  expect(later.state.failures[correct.key]).toBe(1);
+  expect(rewardForReview(later.state,{...correct,hinted:true}).celebration?.kind).toBe('fist');
+});
+it('tracks one failure per target through other cards, then rewards comeback and clears the failure streak',()=>{
+  let state=rewardForReview(emptyRewards(),{...correct,pass:false}).state;
+  state=rewardForReview(state,{...correct,key:'vocab:other'}).state;
+  const comeback=rewardForReview(state,{...correct,hinted:true});
+  expect(comeback.celebration?.kind).toBe('fist');expect(comeback.state.failures[correct.key]).toBe(0);
+  expect(comeback.celebration?.combo).toBe(0);
+  const unaidedComeback=rewardForReview(state,correct);
+  expect(unaidedComeback.celebration?.kind).toBe('fist');expect(unaidedComeback.celebration?.combo).toBe(2);
+  expect(rewardForReview(comeback.state,{...correct,hinted:true}).celebration).toBeNull();
+  expect(rewardForReview(state,{...correct,hinted:true,complete:true}).celebration?.kind).toBe('katana');
+  expect(rewardForReview(state,{...correct,complete:true}).celebration?.kind).toBe('katana');
+  expect(rewardForReview(emptyRewards(),{...correct,overridden:true}).celebration).toBeNull();
+});

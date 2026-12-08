@@ -1,0 +1,20 @@
+{
+  "entries": {
+    "am Morgen": ["in the morning"],
+    "Drachen": ["kite"],
+    "Fenster": ["window"],
+    "Glas": ["glass"],
+    "Hof": ["courtyard"],
+    "Kind": ["child"],
+    "klemmen": ["to stick"],
+    "Laterne": ["lantern"],
+    "Nebel": ["fog"],
+    "Regen": ["rain"],
+    "trocknen": ["to dry"],
+    "Wolke": ["cloud"],
+    "hinausgehen": ["to go outside"]
+  },
+  "surfaceToLemma": {"klemmt":"klemmen","trocknet":"trocknen","Wolken":"Wolke"},
+  "phrases": {"am morgen":"am Morgen"},
+  "separable": [{"stem":"gehen","prefix":"hinaus","lemma":"hinausgehen"}]
+}

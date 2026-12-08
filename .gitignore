@@ -1,0 +1,12 @@
+node_modules/
+app/dist/
+app/tmp/
+.env
+.env.*
+*.local
+*.log
+/data/state.json
+/data/gaps.json
+/data/reviews.jsonl
+/data/*.tmp
+/data/backup/

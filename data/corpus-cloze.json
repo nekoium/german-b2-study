@@ -1,0 +1,6 @@
+[
+  {"id":"demo-a1","vocab_id":"demo-zeichnen","sentence_masked":"Am Morgen _____ das Kind einen Drachen.","answers":["zeichnet"],"cue":"to draw","answer_type":"word","source":null},
+  {"id":"demo-a2","vocab_id":"demo-zeichnen","sentence_masked":"Am Fenster _____ wir kleine Wolken.","answers":["zeichnen"],"cue":"to draw","answer_type":"word","source":null},
+  {"id":"demo-a3","vocab_id":"demo-pinsel","sentence_masked":"Neben dem Glas liegt ein _____.","answers":["Pinsel"],"cue":"paintbrush","answer_type":"word","source":null},
+  {"id":"demo-a4","vocab_id":"demo-leuchten","sentence_masked":"Bei Nebel _____ die Laterne besonders hell.","answers":["leuchtet"],"cue":"to shine","answer_type":"word","source":null}
+]

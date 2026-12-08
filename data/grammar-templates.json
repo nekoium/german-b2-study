@@ -1,0 +1,5 @@
+[
+  {"id":"demo-b1","rule_id":"L0.1","node":"L0","mode":"B1","prompt_template":"Nach dem Regen _____ der Hof.","cues_template":"trocknen · Verb an Position zwei","slots":{},"answer_builder":"Nach dem Regen trocknet der Hof."},
+  {"id":"demo-b2","rule_id":"L0.1","node":"L0","mode":"B1","prompt_template":"Seit gestern _____ das Fenster.","cues_template":"klemmen · Verb an Position zwei","slots":{},"answer_builder":"Seit gestern klemmt das Fenster."},
+  {"id":"demo-b3","rule_id":"L1.1","node":"L1","mode":"B2","prompt_template":"obwohl / es / nieselt / gehen / wir / hinaus","cues_template":"Den Nebensatz zuerst setzen.","slots":{},"answer_builder":"Obwohl es nieselt, gehen wir hinaus."}
+]
